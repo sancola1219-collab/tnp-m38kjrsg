@@ -10,8 +10,8 @@ let busy = false, dl = null;
 function load() {
   return dl || (dl = (async () => {
     const r = await fetch('data.bin?v=' + M.v); if (!r.ok) throw new Error('net'); const u = new Uint8Array(M.z), rd = r.body.getReader(); let n = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; if (n + value.length > M.z) throw new Error('net'); u.set(value, n); n += value.length; $('b').firstChild.style.width = n / M.z * 100 + '%'; if (!busy) msg('下載中 ' + Math.round(n / M.z * 100) + '%，可以先輸入密碼'); }
-    if (n !== M.z) throw new Error('net'); if (!busy) msg('下載好了，輸入密碼就能看'); return u;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; if (n + value.length > M.z) throw new Error('net'); u.set(value, n); n += value.length; $('b').firstChild.style.width = n / M.z * 100 + '%'; if (!busy && !$('m').className) msg('下載中 ' + Math.round(n / M.z * 100) + '%，可以先輸入密碼'); }
+    if (n !== M.z) throw new Error('net'); if (!busy && !$('m').className) msg('下載好了，輸入密碼就能看'); return u;
   })().catch(e => { dl = null; throw e; }));
 }
 async function open_(raw, auto) {
